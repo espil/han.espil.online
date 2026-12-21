@@ -1,0 +1,69 @@
+/* ============================================================
+   DRAFT - Monocle-matched + Christmas (Portfolio room, 2026-12-21)
+   Presentation only: no content changes. Not for production.
+   ============================================================ */
+:root{
+  --paper:#ffffff;
+  --paper-2:#f6f6f3;
+  --rule:#e2e2dc;
+  --card:#ffffff;
+  --masthead-bg:#ffffff;
+  --masthead-fg:#161616;
+  --fir:#1e4634;
+  --gold:#c9a227;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#101613; --paper-2:#151d17; --card:#151d17;
+    --rule:#2c3830; --masthead-bg:#101613; --masthead-fg:#f0eee9;
+  }
+}
+html[data-theme="dark"]{
+  --paper:#101613; --paper-2:#151d17; --card:#151d17;
+  --rule:#2c3830; --masthead-bg:#101613; --masthead-fg:#f0eee9;
+}
+
+/* Christmas strip */
+.xmas-strip{
+  background:var(--fir); color:#f3efe2; text-align:center;
+  font-family:var(--sans); font-size:12.5px; font-weight:700;
+  letter-spacing:.18em; text-transform:uppercase;
+  padding:10px 16px; border-bottom:2px solid var(--gold);
+}
+.xmas-flake{ color:var(--gold); font-size:13px; }
+#xmas-snow{
+  position:fixed; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:60;
+}
+
+/* Monocle masthead: white, black wordmark, hairlines */
+.masthead{ background:var(--masthead-bg); color:var(--masthead-fg); border-bottom:3px solid var(--ink); }
+.masthead .brand{ font-family:var(--sans); font-weight:800; letter-spacing:-.02em; }
+.masthead .tagline{ font-style:normal; font-family:var(--sans); font-size:15px; letter-spacing:.02em; opacity:.75; }
+.masthead .issue{ font-family:var(--sans); text-transform:uppercase; letter-spacing:.16em; font-size:12px; }
+
+/* Folio line + contents bar: white, uppercase sans, hairline rules */
+.folio{ font-family:var(--sans); text-transform:uppercase; letter-spacing:.14em; font-size:11.5px; }
+nav.contents{ background:var(--paper); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+nav.contents a{ font-family:var(--sans); text-transform:uppercase; letter-spacing:.12em; font-size:12.5px; font-weight:700; }
+
+/* Headlines in sans, Monocle-style; kickers in fir green */
+section h2, .cover-story h2{ font-family:var(--sans); font-weight:800; letter-spacing:-.015em; }
+.kicker{ color:var(--fir); font-family:var(--sans); text-transform:uppercase; letter-spacing:.2em; }
+html[data-theme="dark"] .kicker{ color:var(--gold); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .kicker{ color:var(--gold); } }
+section{ border-top:3px solid var(--ink); }
+
+/* Factbox + cards: white with hairlines */
+.factbox{ background:#fff; border:1px solid var(--ink); }
+html[data-theme="dark"] .factbox{ background:var(--card); }
+.factbox dt{ font-family:var(--sans); text-transform:uppercase; letter-spacing:.1em; font-size:12px; }
+.enscape-grid figure{ background:#fff; border:1px solid var(--rule); }
+html[data-theme="dark"] .enscape-grid figure{ background:var(--card); }
+
+/* Footer: black band, Monocle-style */
+footer{ background:#161616; color:#f0eee9; padding:26px 22px; margin-top:56px; }
+footer a{ color:#f0eee9; }
+footer .colophon{ color:#b9b4a6; }
+.kicker{ background:var(--fir); color:#f3efe2; padding:5px 10px; display:inline-block; }
+html[data-theme="dark"] .kicker{ background:var(--fir); color:#f3efe2; }
