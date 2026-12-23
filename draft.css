@@ -37,7 +37,7 @@ html[data-theme="dark"]{
 }
 
 /* Monocle masthead: white, black wordmark, hairlines */
-.masthead{ background:var(--masthead-bg); color:var(--masthead-fg); border-bottom:3px solid var(--ink); }
+.masthead{ background:var(--masthead-bg); color:var(--masthead-fg); }
 .masthead .brand{ font-family:var(--sans); font-weight:800; letter-spacing:-.02em; }
 .masthead .tagline{ font-style:normal; font-family:var(--sans); font-size:15px; letter-spacing:.02em; opacity:.75; }
 .masthead .issue{ font-family:var(--sans); text-transform:uppercase; letter-spacing:.16em; font-size:12px; }
