@@ -67,3 +67,6 @@ footer a{ color:#f0eee9; }
 footer .colophon{ color:#b9b4a6; }
 .kicker{ background:var(--fir); color:#f3efe2; padding:5px 10px; display:inline-block; }
 html[data-theme="dark"] .kicker{ background:var(--fir); color:#f3efe2; }
+
+/* Uniform image placeholders: reference works match Selected Works (8:5) */
+.enscape-grid figure > img, .enscape-grid a.ew-link img, .enscape-grid .ew-stills img{ aspect-ratio:8 / 5; object-fit:cover; }
