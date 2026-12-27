@@ -189,7 +189,7 @@ html[data-theme="dark"] .case-tag{color:#161616}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="espil-fisheye" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='100'%20height='100'%3E%3Cdefs%3E%3ClinearGradient%20id='gx'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0'%20stop-color='rgb%280,128,0%29'/%3E%3Cstop%20offset='1'%20stop-color='rgb%28255,128,0%29'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='gy'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='rgb%28128,0,0%29'/%3E%3Cstop%20offset='1'%20stop-color='rgb%28128,255,0%29'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='100'%20height='100'%20fill='url%28%23gx%29'/%3E%3Crect%20width='100'%20height='100'%20fill='url%28%23gy%29'%20opacity='0.55'/%3E%3C/svg%3E" x="0" y="0" width="100" height="100" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 
-<div class="xmas-strip"><span class="xmas-flake">&#10052;</span> Merry Christmas from Vancouver &middot; The Christmas Issue &middot; December 2026 <span class="xmas-flake">&#10052;</span></div>
+<div class="xmas-strip"><span class="xmas-flake">&#10022;</span> Happy New Year from Vancouver &middot; The New Year Issue &middot; January 2027 <span class="xmas-flake">&#10022;</span></div>
 <div class="wrap" id="top">
 
 <div class="folio">
@@ -201,6 +201,7 @@ html[data-theme="dark"] .case-tag{color:#161616}
 <header class="masthead">
   <div class="brand">Espil<span>.</span></div>
   <div class="tagline">Web Developer &amp; Designer</div>
+  <div class="ny-timer" id="ny-timer" aria-label="Countdown to 2027"></div>
 </header>
 
 <nav class="contents">
@@ -962,25 +963,54 @@ html[data-theme="dark"] .case-tag{color:#161616}
 <script>
 (function(){
   if (window.__snowOff) return;
-  var cv = document.getElementById('xmas-snow'), ctx = cv.getContext('2d'), W, H, flakes = [];
+  var cv = document.getElementById('xmas-snow'), ctx = cv.getContext('2d'), W, H, motes = [];
+  var sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
+  var sctx = sprite.getContext('2d');
+  var g = sctx.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,240,190,1)');
+  g.addColorStop(0.25,'rgba(246,214,124,0.85)');
+  g.addColorStop(0.6,'rgba(212,175,55,0.28)');
+  g.addColorStop(1,'rgba(212,175,55,0)');
+  sctx.fillStyle = g; sctx.fillRect(0,0,64,64);
   function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
-  size(); addEventListener('resize', size);
-  function make(init){ return { x: Math.random()*W, y: init ? Math.random()*H : -6, r: 1.3 + Math.random()*2.3, s: .45 + Math.random()*.85, drift: Math.random()*Math.PI*2, ds: .004 + Math.random()*.01, o: .5 + Math.random()*.5 }; }
-  for (var i = 0; i < 110; i++) flakes.push(make(true));
-  (function tick(){
-    if (window.__snowOff) { ctx.clearRect(0, 0, W, H); return; }
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < flakes.length; i++){
-      var f = flakes[i];
-      f.y += f.s; f.drift += f.ds; f.x += Math.sin(f.drift)*.45;
-      if (f.y > H + 6) flakes[i] = make(false);
-      ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fillStyle = '#e6eef5'; ctx.fill();
-      ctx.globalAlpha = f.o*.85; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.strokeStyle = '#7e97ad'; ctx.lineWidth = 1.1; ctx.stroke();
-      ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x - f.r*.3, f.y - f.r*.3, f.r*.45, 0, 6.2832); ctx.fillStyle = '#ffffff'; ctx.fill();
+  function make(y){ return { x: Math.random()*W, y: (y === undefined ? Math.random()*H : y), s: 7 + Math.random()*15, vy: 0.25 + Math.random()*0.55, ph: Math.random()*Math.PI*2, sw: 0.3 + Math.random()*0.7, tw: 0.008 + Math.random()*0.02 }; }
+  function init(){ size(); motes = []; for (var i = 0; i < 90; i++) motes.push(make()); }
+  var t = 0;
+  function tick(){
+    t++;
+    ctx.clearRect(0,0,W,H);
+    for (var i = 0; i < motes.length; i++){
+      var m = motes[i];
+      m.y += m.vy; m.x += Math.sin(t*0.01 + m.ph)*m.sw*0.4;
+      if (m.y > H + 24){ motes[i] = make(-24); continue; }
+      var a = 0.5 + 0.5*Math.sin(t*m.tw*3 + m.ph);
+      ctx.globalAlpha = 0.35 + 0.65*a;
+      ctx.drawImage(sprite, m.x - m.s/2, m.y - m.s/2, m.s, m.s);
     }
     ctx.globalAlpha = 1;
     requestAnimationFrame(tick);
-  })();
+  }
+  window.addEventListener('resize', init);
+  init(); tick();
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById('ny-timer');
+  if (!el) return;
+  var target = new Date(2027, 0, 1, 0, 0, 0);
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function render(){
+    var diff = target - new Date();
+    if (diff <= 0){ el.textContent = '2027 is here \u00b7 Happy New Year'; return false; }
+    var d = Math.floor(diff / 86400000);
+    var hh = Math.floor(diff / 3600000) % 24;
+    var mm = Math.floor(diff / 60000) % 60;
+    var ss = Math.floor(diff / 1000) % 60;
+    el.innerHTML = '2027 begins in <b>' + d + (d === 1 ? ' day ' : ' days ') + pad(hh) + ':' + pad(mm) + ':' + pad(ss) + '</b>';
+    return true;
+  }
+  if (render()) setInterval(render, 1000);
 })();
 </script>
 </body>
