@@ -141,12 +141,10 @@ p{margin:0 0 14px}
 .small{font-size:14.5px; color:var(--muted)}
 hr.rule{border:none; border-top:1px solid var(--rule); margin:30px 0}
 
-/* ---- Briefing layout: text + sidebar fact box (desktop magazine grid) ---- */
+/* ---- Briefing layout: text wraps the fact box, then returns to full width ---- */
 @media (min-width:900px){
-  #briefing{display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); column-gap:44px}
-  #briefing .kicker, #briefing h2{grid-column:1/-1}
-  #briefing .factbox{grid-column:2; grid-row:3/span 3; align-self:start; margin:0}
-  #briefing > p, #briefing > h3{grid-column:1}
+  #briefing .factbox{float:right; width:min(400px,42%); margin:8px 0 18px 34px}
+  #briefing::after{content:""; display:block; clear:both}
 }
 
 /* Fact box — the magazine's "at a glance" panel */
