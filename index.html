@@ -199,7 +199,7 @@ html[data-theme="dark"] .case-tag{color:#161616}
 </div>
 
 <header class="masthead">
-  <div class="brand"><img class="brand-sheep" src="/assets/brand-sheep.jpg" alt="" aria-hidden="true"><span class="brand-text">Espil<span>.</span></span></div>
+  <div class="brand"><img class="brand-sheep" src="/assets/brand-sheep.jpg" alt="" aria-hidden="true"><img class="brand-sheep-dark" src="/assets/brand-sheep-dark.jpg" alt="" aria-hidden="true"><span class="brand-text">Espil<span>.</span></span></div>
   <div class="tagline">Web Developer &amp; Designer</div>
   <div class="ny-timer" id="ny-timer" aria-label="Countdown to 2027"></div>
 </header>
@@ -967,13 +967,13 @@ html[data-theme="dark"] .case-tag{color:#161616}
   var sprite = document.createElement('canvas'); sprite.width = sprite.height = 32;
   var sctx = sprite.getContext('2d');
   var sg = sctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-  sg.addColorStop(0, 'rgba(255,242,190,0.9)');
-  sg.addColorStop(0.4, 'rgba(250,216,120,0.5)');
-  sg.addColorStop(0.75, 'rgba(232,184,75,0.14)');
+  sg.addColorStop(0, 'rgba(255,242,190,1)');
+  sg.addColorStop(0.4, 'rgba(250,216,120,0.65)');
+  sg.addColorStop(0.75, 'rgba(232,184,75,0.2)');
   sg.addColorStop(1, 'rgba(230,180,60,0)');
   sctx.fillStyle = sg; sctx.fillRect(0, 0, 32, 32);
   function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
-  function make(y){ return { x: Math.random()*W, y: (y === undefined ? Math.random()*H : y), r: 0.4 + Math.random()*1.0, vy: 0.14 + Math.random()*0.34, ph: Math.random()*Math.PI*2, sw: 0.2 + Math.random()*0.7, tw: 0.008 + Math.random()*0.02, glint: Math.random() < 0.05 }; }
+  function make(y){ return { x: Math.random()*W, y: (y === undefined ? Math.random()*H : y), r: 0.7 + Math.random()*1.5, vy: 0.14 + Math.random()*0.34, ph: Math.random()*Math.PI*2, sw: 0.2 + Math.random()*0.7, tw: 0.008 + Math.random()*0.02, glint: Math.random() < 0.05 }; }
   function init(){ size(); motes = []; for (var i = 0; i < 460; i++) motes.push(make()); }
   var t = 0;
   function tick(){
@@ -987,7 +987,7 @@ html[data-theme="dark"] .case-tag{color:#161616}
       if (m.x < -8) m.x = W + 8; else if (m.x > W + 8) m.x = -8;
       var tw = 0.3 + 0.7*Math.sin(t*m.tw*3 + m.ph);
       if (tw < 0.05) tw = 0.05;
-      var s = m.r * 4.6;
+      var s = m.r * 6.5;
       ctx.globalAlpha = tw;
       ctx.drawImage(sprite, m.x - s/2, m.y - s/2, s, s);
       if (m.glint && tw > 0.88){
