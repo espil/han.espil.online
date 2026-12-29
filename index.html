@@ -967,14 +967,14 @@ html[data-theme="dark"] .case-tag{color:#161616}
   var sprite = document.createElement('canvas'); sprite.width = sprite.height = 32;
   var sctx = sprite.getContext('2d');
   var sg = sctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-  sg.addColorStop(0, 'rgba(255,240,180,1)');
-  sg.addColorStop(0.35, 'rgba(250,214,110,0.85)');
-  sg.addColorStop(0.7, 'rgba(230,180,60,0.28)');
+  sg.addColorStop(0, 'rgba(255,242,190,0.9)');
+  sg.addColorStop(0.4, 'rgba(250,216,120,0.5)');
+  sg.addColorStop(0.75, 'rgba(232,184,75,0.14)');
   sg.addColorStop(1, 'rgba(230,180,60,0)');
   sctx.fillStyle = sg; sctx.fillRect(0, 0, 32, 32);
   function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
-  function make(y){ return { x: Math.random()*W, y: (y === undefined ? Math.random()*H : y), r: 0.7 + Math.random()*1.9, vy: 0.22 + Math.random()*0.5, ph: Math.random()*Math.PI*2, sw: 0.3 + Math.random()*0.9, tw: 0.008 + Math.random()*0.02, glint: Math.random() < 0.14 }; }
-  function init(){ size(); motes = []; for (var i = 0; i < 150; i++) motes.push(make()); }
+  function make(y){ return { x: Math.random()*W, y: (y === undefined ? Math.random()*H : y), r: 0.4 + Math.random()*1.0, vy: 0.14 + Math.random()*0.34, ph: Math.random()*Math.PI*2, sw: 0.2 + Math.random()*0.7, tw: 0.008 + Math.random()*0.02, glint: Math.random() < 0.05 }; }
+  function init(){ size(); motes = []; for (var i = 0; i < 260; i++) motes.push(make()); }
   var t = 0;
   function tick(){
     t++;
@@ -985,14 +985,14 @@ html[data-theme="dark"] .case-tag{color:#161616}
       m.x += Math.sin(t*0.01 + m.ph)*m.sw*0.35 + Math.cos(t*0.004 + m.ph)*0.08;
       if (m.y > H + 8){ motes[i] = make(-8); continue; }
       if (m.x < -8) m.x = W + 8; else if (m.x > W + 8) m.x = -8;
-      var tw = 0.45 + 0.55*Math.sin(t*m.tw*3 + m.ph);
-      if (tw < 0.08) tw = 0.08;
-      var s = m.r * 7;
+      var tw = 0.3 + 0.7*Math.sin(t*m.tw*3 + m.ph);
+      if (tw < 0.05) tw = 0.05;
+      var s = m.r * 4.6;
       ctx.globalAlpha = tw;
       ctx.drawImage(sprite, m.x - s/2, m.y - s/2, s, s);
-      if (m.glint && tw > 0.82){
-        var R = m.r * 5.2, r2 = R * 0.18;
-        ctx.globalAlpha = (tw - 0.82) * 4;
+      if (m.glint && tw > 0.88){
+        var R = m.r * 3.2, r2 = R * 0.18;
+        ctx.globalAlpha = (tw - 0.88) * 5;
         ctx.fillStyle = '#ffedb0';
         ctx.beginPath();
         ctx.moveTo(m.x, m.y - R);
