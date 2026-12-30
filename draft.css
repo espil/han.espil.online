@@ -81,3 +81,10 @@ html[data-theme="dark"] .kicker{ background:var(--fir); color:#0d2f36; }
 .masthead .brand-text{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 html[data-theme="dark"] .masthead .brand-sheep{ display:none; }
 html[data-theme="dark"] .masthead .brand-sheep-dark{ display:block; }
+
+/* Engine section steps */
+#engine .steps{ list-style:none; margin:26px 0; padding:0; counter-reset:engstep; }
+#engine .steps li{ counter-increment:engstep; padding:13px 0 13px 44px; position:relative; border-top:1px solid var(--line, #d8d4c8); }
+#engine .steps li:last-child{ border-bottom:1px solid var(--line, #d8d4c8); }
+#engine .steps li::before{ content:counter(engstep, decimal-leading-zero); position:absolute; left:0; top:15px; font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.12em; color:var(--highlight); }
+#engine .steps strong{ font-family:var(--sans); }
